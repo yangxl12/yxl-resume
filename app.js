@@ -5,6 +5,7 @@ let moving
 function toggle(enabled) {
   moving = enabled
   document.body.classList.toggle('off', !enabled)
+  dragon.style.removeProperty('--tilt')
   motion.textContent = enabled ? 'Ⅱ 动效 ON' : '▷ 动效 OFF'
   motion.setAttribute('aria-pressed', String(enabled))
   dragon.style.transform = ''
@@ -12,9 +13,24 @@ function toggle(enabled) {
 toggle(!reduced.matches)
 motion.onclick = () => toggle(!moving)
 reduced.onchange = () => toggle(!reduced.matches)
-document.querySelector('#home').onpointermove = e => {
-  if (moving && e.pointerType === 'mouse' && innerWidth > 760)
-    dragon.style.transform = 'translate(' + (e.clientX / innerWidth - .5)*30 + 'px,' + (e.clientY / innerHeight - .5)*24 + 'px)'
+const hero = document.querySelector('#home')
+async function mountDragon() {
+  const response = await fetch(dragon.querySelector('img').src)
+  if (!response.ok) return
+  const svg = new DOMParser().parseFromString(await response.text(), 'image/svg+xml').documentElement
+  if (svg.localName === 'svg') dragon.replaceChildren(document.importNode(svg, true))
+}
+mountDragon().catch(() => { /* Keep the static illustration offline. */ })
+hero.onpointermove = e => {
+  if (!moving || e.pointerType !== 'mouse' || innerWidth <= 760) return
+  const x = e.clientX / innerWidth - .5
+  const y = e.clientY / innerHeight - .5
+  dragon.style.transform = 'perspective(1000px) rotateY(' + x*14 + 'deg) rotateX(' + -y*10 + 'deg)'
+  dragon.style.setProperty('--tilt', -y*9 + 'deg')
+}
+hero.onpointerleave = () => {
+  dragon.style.transform = ''
+  dragon.style.removeProperty('--tilt')
 }
 const links = [...document.querySelectorAll('nav a')]
 function highlight() {

@@ -74,3 +74,11 @@ header .wrap{height:90px;flex-wrap:wrap}.brand{font-size:18px}.brand img{width:2
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}}
 
 
+.dragon svg{width:100%;display:block;overflow:visible;animation:float 6s ease-in-out infinite}
+.dragon #skull{transform-origin:438px 293px;transform:rotate(var(--tilt,0deg));transition:transform .45s ease-out}
+.dragon #jaw{transform-origin:356px 412px;animation:breathe 6s ease-in-out infinite}
+.dragon #rotor{animation:spin 12s linear infinite}
+.dragon #eye{transform-origin:346px 300px;animation:blinkEye 7s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:rotate(1deg)}50%{transform:rotate(-5deg)}}
+@keyframes blinkEye{0%,69%,74%,100%{transform:rotate(-20deg) scaleY(1) rotate(20deg)}71%{transform:rotate(-20deg) scaleY(.06) rotate(20deg)}}
+@media(max-width:760px){.hero .art{opacity:1}}
