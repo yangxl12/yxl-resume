@@ -1,44 +1,44 @@
-document.documentElement.classList.add("js");
-
-const header = document.querySelector("[data-header]");
-const updateHeader = () => header?.classList.toggle("is-scrolled", window.scrollY > 24);
-updateHeader();
-window.addEventListener("scroll", updateHeader, { passive: true });
-
-const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-const revealItems = document.querySelectorAll(".reveal");
-
-if (reduceMotion || !("IntersectionObserver" in window)) {
-  revealItems.forEach((item) => item.classList.add("is-visible"));
-} else {
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible");
-          observer.unobserve(entry.target);
-        }
-      });
-    },
-    { threshold: 0.12, rootMargin: "0px 0px -50px" }
-  );
-
-  revealItems.forEach((item) => observer.observe(item));
+const motion = document.querySelector('#motion')
+const dragon = document.querySelector('.dragon')
+const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+let moving
+function toggle(enabled) {
+  moving = enabled
+  document.body.classList.toggle('off', !enabled)
+  motion.textContent = enabled ? 'Ⅱ 动效 ON' : '▷ 动效 OFF'
+  motion.setAttribute('aria-pressed', String(enabled))
+  dragon.style.transform = ''
+}
+toggle(!reduced.matches)
+motion.onclick = () => toggle(!moving)
+reduced.onchange = () => toggle(!reduced.matches)
+document.querySelector('#home').onpointermove = e => {
+  if (moving && e.pointerType === 'mouse' && innerWidth > 760)
+    dragon.style.transform = 'translate(' + (e.clientX / innerWidth - .5)*30 + 'px,' + (e.clientY / innerHeight - .5)*24 + 'px)'
+}
+const links = [...document.querySelectorAll('nav a')]
+function highlight() {
+  const active = links.filter(a => document.querySelector(a.hash).getBoundingClientRect().top <= 120).pop()
+  links.forEach(a => a.classList.toggle('active', a === active))
+}
+addEventListener('scroll', highlight, {passive:true})
+highlight()
+const play = document.querySelector('#play')
+const steps = document.querySelectorAll('.console li')
+let step = 0
+function reserveHeight() {
+  const list = steps[0].parentElement
+  steps.forEach(item => item.hidden = false)
+  list.style.minHeight = '0'
+  list.style.minHeight = list.offsetHeight + 'px'
+  if (step) steps.forEach((item,i) => item.hidden = i >= step)
+}
+reserveHeight()
+addEventListener('resize', reserveHeight)
+play.hidden = false
+play.onclick = () => {
+  step = step % steps.length + 1
+  steps.forEach((item,i) => item.hidden = i >= step)
+  play.textContent = step === steps.length ? '↻ 重新回放' : '下一步 →　' + step + ' / ' + steps.length
 }
 
-const copyButton = document.querySelector("[data-copy]");
-const toast = document.querySelector("[data-toast]");
-let toastTimer;
-
-copyButton?.addEventListener("click", async () => {
-  try {
-    await navigator.clipboard.writeText(copyButton.dataset.copy);
-    toast.textContent = "手机号已复制";
-  } catch {
-    toast.textContent = `手机号：${copyButton.dataset.copy}`;
-  }
-
-  toast.classList.add("is-visible");
-  window.clearTimeout(toastTimer);
-  toastTimer = window.setTimeout(() => toast.classList.remove("is-visible"), 2200);
-});

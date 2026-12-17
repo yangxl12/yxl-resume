@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 760">
+<defs>
+<linearGradient id="steel" x2=".3" y2="1"><stop stop-color="#f6ffff"/><stop offset=".33" stop-color="#79ebfc"/><stop offset=".62" stop-color="#207a9c"/><stop offset="1" stop-color="#022136"/></linearGradient>
+<linearGradient id="deep" x2=".8" y2=".4"><stop stop-color="#30cff4"/><stop offset="1" stop-color="#02111d"/></linearGradient>
+<pattern id="mesh" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 1H6" stroke="#000" opacity=".5"/></pattern>
+<filter id="light" x="-100%" y="-200%" width="300%" height="500%"><feGaussianBlur stdDeviation="6"/></filter>
+<g id="blade" stroke="#020d18" stroke-width="4"><path fill="url(#steel)" d="M0 50 94 8 171 15 292 -26 211 43 72 93 21 85Z"/><path fill="url(#deep)" d="M21 85 114 36 184 29 292 -26 211 43 72 93Z"/><path fill="#03111e" d="M62 76 148 44 207 37 147 58Z"/><path stroke="#56ffff" stroke-width="2" d="M95 65 150 47 180 43"/></g>
+<g id="head">
+<path fill="#020d19" stroke="#37dfff" d="M138 369 283 246 470 166 631 300 678 601 451 725 434 499 346 416 240 475 155 446Z"/>
+<g fill="url(#steel)" stroke="#146284" stroke-width="2">
+<path d="M243 275 285 159 385 40 330 154 341 130 425 83 331 185 310 255Z"/>
+<path d="M342 254 429 137 599 39 495 138 598 109 715 47 612 143 489 181 422 254Z"/>
+<path fill="url(#deep)" d="M342 254 463 157 599 39 495 138 463 169 612 143 489 181 422 254Z"/>
+</g>
+<use href="#blade" transform="translate(418 167) rotate(-6)"/>
+<use href="#blade" transform="translate(452 184) rotate(9)"/>
+<use href="#blade" transform="translate(496 219) rotate(23)"/>
+<use href="#blade" transform="translate(540 284) rotate(37)"/>
+<use href="#blade" transform="translate(560 360) rotate(57)"/>
+<use href="#blade" transform="translate(554 455) rotate(70)"/>
+<use href="#blade" transform="translate(532 515) rotate(85) scale(.74)"/>
+<use href="#blade" transform="translate(348 248) rotate(-8)"/>
+<use href="#blade" transform="translate(390 287) rotate(15)"/>
+<use href="#blade" transform="translate(421 340) rotate(32)"/>
+<use href="#blade" transform="translate(447 402) rotate(54) scale(.75)"/>
+<g fill="url(#steel)" stroke="#00111e" stroke-width="4">
+<path d="M379 410 454 450 487 528 390 478 342 426Z M393 481 485 538 489 586 411 543Z M412 549 487 596 477 649 419 601Z M418 610 474 659 452 706Z"/>
+<path d="M169 349 245 249 214 173 304 232 399 172 351 243 266 311Z"/>
+<path d="M81 395 119 337 159 357 225 294 271 282 300 315 376 281 321 363 218 401 155 467 100 450Z"/>
+<path fill="url(#deep)" d="M84 395 129 375 161 384 254 318 271 282 300 315 249 367 159 416 100 450Z"/>
+<path fill="#01111c" d="M107 396 130 382 148 388 130 404Z M161 395 220 357 197 381Z"/>
+<path d="M157 464 168 425 229 387 205 428 187 433 171 498Z M211 424 238 389 272 379 248 418 241 399Z M260 405 280 376 303 373 279 403 280 386Z"/>
+<path d="M178 515 218 469 222 492 246 472 248 487 314 420 350 391 382 431 298 506 230 539 163 566Z"/>
+<path fill="url(#deep)" d="M163 566 222 515 294 485 359 407 382 431 298 506 230 539Z"/>
+<path d="M258 284 328 220 490 165 419 255 312 299Z"/>
+<path fill="url(#deep)" d="M258 284 363 247 490 165 419 255 312 299Z"/>
+<path d="M266 353 362 312 425 259 393 336 302 366 316 350Z"/>
+<path d="M299 397 390 347 514 309 447 400 351 437 391 388Z"/>
+</g>
+<circle cx="438" cy="293" r="42" fill="#03101b" stroke="#5cacc9" stroke-width="4"/>
+<circle cx="438" cy="293" r="32" fill="url(#deep)" stroke="#97ffff" stroke-dasharray="4 5" stroke-width="5"/>
+<circle cx="438" cy="293" r="19" fill="#00131d" stroke="#08fbff" stroke-width="3"/>
+<path fill="#6effff" d="M307 320 336 295 396 271 355 310Z M361 375 481 330 448 355Z M307 270 355 244 421 210 365 252Z"/>
+<path fill="#00ffff" filter="url(#light)" d="M299 327 336 289 407 263 355 316Z"/>
+<path fill="white" d="M308 317 342 294 390 276 349 306Z"/>
+<path fill="#032033" d="M122 424 150 407 139 443Z M204 330 238 300 255 296 236 315Z"/>
+<path fill="none" stroke="#64efff" stroke-width="3" d="M155 402C2 489 26 275 149 241S296 139 204 83 M176 415C15 630 331 627 290 728"/>
+<path fill="none" stroke="#148fba" d="M155 408C-8 492 27 274 149 235S308 139 204 83 M176 415C3 634 329 636 290 728"/>
+</g></defs>
+<use href="#head"/><rect width="800" height="760" fill="url(#mesh)" opacity=".48"/>
+</svg>
